@@ -74,6 +74,7 @@ export async function generateReplies({
 
   const style = REPLY_STYLES.find((s) => s.id === styleId) ?? REPLY_STYLES[0];
   const trimmedContext = context.trim();
+  const isProfane = styleId === 'profane';
 
   const avoidBlock =
     previousReplies.length > 0
@@ -89,6 +90,9 @@ export async function generateReplies({
     'Жёсткие правила:',
     '1. Отвечай строго на ТОМ ЖЕ языке, на котором написано входящее сообщение (русский, украинский или другой язык сообщения).',
     '2. Пиши так, как реально пишут живые люди в мессенджере — без канцелярита, без вступлений, без нумерации и без пояснений.',
+    isProfane
+      ? '2а. Стиль 18+: используй естественный разговорный мат и крепкие выражения уместно и органично, без цензуры и звёздочек (без угроз и травли).'
+      : '',
     '3. Каждый из 10 вариантов должен отличаться по углу подачи, ритму или формулировке.',
     '4. Верни СТРОГО валидный JSON-массив из 10 строк (например: ["вариант 1", "вариант 2", ...]).',
     trimmedContext ? `Контекст (кто пишет / ситуация): ${trimmedContext}` : '',
@@ -119,6 +123,12 @@ export async function generateReplies({
           items: { type: 'STRING' },
         },
       },
+      safetySettings: [
+        { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_NONE' },
+        { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_NONE' },
+        { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_NONE' },
+        { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_NONE' },
+      ],
     }),
     signal,
   });

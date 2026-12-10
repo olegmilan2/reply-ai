@@ -258,12 +258,15 @@ export function App() {
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {REPLY_STYLES.map((style) => {
               const selected = style.id === styleId;
+              const isFullWidth = style.id === 'profane';
               return (
                 <button
                   key={style.id}
                   type="button"
                   onClick={() => setStyleId(style.id)}
                   className={`flex items-center gap-2 px-3.5 py-3 rounded-2xl text-sm font-semibold border transition-all active:scale-[0.97] cursor-pointer text-left ${
+                    isFullWidth ? 'col-span-2 sm:col-span-3 justify-center' : ''
+                  } ${
                     selected
                       ? `bg-gradient-to-br ${style.accentClass} shadow-lg`
                       : 'bg-[#131620] hover:bg-[#181C28] border-white/[0.07] text-zinc-300'

@@ -4,7 +4,8 @@ export type ReplyStyleId =
   | 'polite'
   | 'humorous'
   | 'cold'
-  | 'charismatic';
+  | 'charismatic'
+  | 'profane';
 
 export interface ReplyStyleOption {
   id: ReplyStyleId;
@@ -62,6 +63,14 @@ export const REPLY_STYLES: ReplyStyleOption[] = [
     promptHint:
       'Обаятельно, уверенно, с лёгкой интригой и притягательной энергией лидера.',
     accentClass: 'from-emerald-500/20 to-teal-500/20 border-emerald-400/40 text-emerald-200',
+  },
+  {
+    id: 'profane',
+    emoji: '🤬',
+    label: 'С матами (18+)',
+    promptHint:
+      'Эмоционально, дерзко, с живым разговорным русским/украинским матом и крепкими выражениями (18+), как в реальной взрослой переписке без цензуры и звёздочек, но без угроз расправы и разжигания ненависти.',
+    accentClass: 'from-red-600/25 to-rose-600/25 border-red-500/50 text-red-200',
   },
 ];
 
